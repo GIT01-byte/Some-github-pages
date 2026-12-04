@@ -31,10 +31,12 @@
 
         .sheet {
             background-color: #ffffff;
-            width: 210mm;
+            width: 100%; /* Изменено для адаптивности */
+            max-width: 210mm; /* Ограничение для десктопа */
             min-height: 297mm;
             padding: 12mm 14mm;
             box-shadow: 0 4px 16px rgba(11, 37, 69, 0.12);
+            margin: 0 auto;
         }
 
         .header {
@@ -133,6 +135,25 @@
             text-align: center;
         }
 
+        /* --- АДАПТИВ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px; /* Уменьшаем отступы по краям экрана */
+            }
+            .sheet {
+                padding: 15px; /* Уменьшаем внутренние поля */
+                min-height: auto; /* Убираем жесткую высоту А4 */
+            }
+            .columns {
+                grid-template-columns: 1fr; /* Перестраиваем в одну колонку */
+                row-gap: 14px; /* Добавляем отступ между бывшими колонками */
+            }
+            .item {
+                border-bottom: 1px dashed var(--border-color); /* Пунктир для красоты в один столбец */
+            }
+        }
+
+        /* --- ПРАВИЛА ДЛЯ ПЕЧАТИ --- */
         @media print {
             body {
                 background: none;
@@ -140,9 +161,13 @@
             }
             .sheet {
                 box-shadow: none;
-                width: 100%;
+                width: 210mm; /* Возвращаем точный размер для принтера */
+                max-width: none;
                 min-height: auto;
                 padding: 8mm 10mm;
+            }
+            .columns {
+                grid-template-columns: 1fr 1fr; /* Для печати всегда 2 колонки */
             }
         }
     </style>
