@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зачет по МКТ</title>
+    <style>
+        :root {
+            --text-color: #0b2545;
+            --muted-color: #2b4c7e;
+            --border-color: #cbd5e1;
+            --bg-accent: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e9eef2;
+            color: var(--text-color);
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .sheet {
+            background-color: #ffffff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm 14mm;
+            box-shadow: 0 4px 16px rgba(11, 37, 69, 0.12);
+        }
+
+        .header {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 12mm;
+            align-items: start;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .item {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            page-break-inside: avoid;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .question {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            line-height: 1.35;
+        }
+
+        .answer {
+            font-size: 11.5px;
+            line-height: 1.48;
+            color: #16324f;
+        }
+
+        .answer p {
+            margin-bottom: 4px;
+        }
+
+        .answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .list-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .list-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .math {
+            font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 2px;
+            font-size: 0.88em;
+            line-height: 1.05;
+        }
+
+        .frac > .num {
+            border-bottom: 1.2px solid var(--text-color);
+            padding: 0 3px 1px 3px;
+            text-align: center;
+        }
+
+        .frac > .den {
+            padding: 1px 3px 0 3px;
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .sheet {
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+                padding: 8mm 10mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sheet">
+    <div class="header">Зачет по МКТ</div>
+
+    <div class="columns">
+        <!-- ЛЕВАЯ КОЛОНКА (1–10) -->
+        <div class="column">
+            <div class="item">
+                <div class="question">1. Что называется идеальным газом?</div>
+                <div class="answer">Модель газа, в которой молекулы считаются материальными точками, собственным объёмом и притяжением между ними пренебрегают, а взаимодействие учитывается только при упругих столкновениях.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">2. Основные постулаты МКТ</div>
+                <div class="answer">
+                    <p>1) Все вещества состоят из частиц (молекул, атомов, ионов), между которыми есть промежутки.</p>
+                    <p>2) Частицы непрерывно и хаотически движутся (скорость зависит от температуры).</p>
+                    <p>3) Частицы взаимодействуют: на малых расстояниях — отталкивание, на больших — притяжение.</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="question">3. Какой пар называется насыщенным?</div>
+                <div class="answer">Пар, находящийся в динамическом равновесии со своей жидкостью (скорость испарения равна скорости конденсации).</div>
+            </div>
+
+            <div class="item">
+                <div class="question">4. Куда направлены силы поверхностного натяжения?</div>
+                <div class="answer">По касательной к поверхности жидкости перпендикулярно линии, ограничивающей эту поверхность (стремятся сократить её площадь).</div>
+            </div>
+
+            <div class="item">
+                <div class="question">5. Что называют вакуумом?</div>
+                <div class="answer">Состояние газа при давлении значительно меньше атмосферного (в МКТ — когда длина свободного пробега молекул больше размеров сосуда).</div>
+            </div>
+
+            <div class="item">
+                <div class="question">6. Какой процесс называют кипением?</div>
+                <div class="answer">Парообразование по всему объёму жидкости за счёт образования и всплытия пузырьков пара при определённой температуре кипения.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">7. Что называют испарением?</div>
+                <div class="answer">Парообразование, происходящее с открытой поверхности жидкости при любой температуре.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">8. Какая деформация называется пластичной?</div>
+                <div class="answer">Деформация, которая полностью сохраняется после прекращения действия внешних сил (тело не восстанавливает форму).</div>
+            </div>
+
+            <div class="item">
+                <div class="question">9. Что называется кристаллом?</div>
+                <div class="answer">Твёрдое тело, частицы которого расположены в строгом, периодически повторяющемся порядке (образуют кристаллическую решётку).</div>
+            </div>
+
+            <div class="item">
+                <div class="question">10. Изотермический, изобарный и изохорный процессы</div>
+                <div class="answer">
+                    <p>При <strong>m = const</strong>:</p>
+                    <div class="list-row">• <strong>Изотермический</strong> (Бойля–Мариотта): <span class="math">T = const, p · V = const</span></div>
+                    <div class="list-row">• <strong>Изобарный</strong> (Гей-Люссака): <span class="math">p = const, <span class="frac"><span class="num">V</span><span class="den">T</span></span> = const</span></div>
+                    <div class="list-row">• <strong>Изохорный</strong> (Шарля): <span class="math">V = const, <span class="frac"><span class="num">p</span><span class="den">T</span></span> = const</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА (11–20) -->
+        <div class="column">
+            <div class="item">
+                <div class="question">11. От чего зависит скорость испарения?</div>
+                <div class="answer">От температуры жидкости (выше → быстрее), площади свободной поверхности, рода жидкости и скорости движения воздуха (ветра) над ней.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">12. Почему, чтобы остыл чай, мы на него дуем?</div>
+                <div class="answer">Поток воздуха сдувает молекулы пара с поверхности и ускоряет испарение. Испарение идёт с поглощением энергии (тепла) от жидкости, поэтому чай остывает быстрее.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">13. Смачивающая и несмачивающая жидкости</div>
+                <div class="answer">
+                    <p><strong>Смачивающая</strong> — притяжение молекул жидкости к твёрдому телу сильнее, чем друг к другу (вода и стекло); жидкость растекается.</p>
+                    <p><strong>Несмачивающая</strong> — притяжение между молекулами жидкости сильнее, чем к твёрдому телу (ртуть и стекло); собирается в капли.</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="question">14. Что называют анизотропией и изотропией?</div>
+                <div class="answer">
+                    <p><strong>Анизотропия</strong> — зависимость физических свойств от направления внутри тела (монокристаллы).</p>
+                    <p><strong>Изотропия</strong> — независимость свойств от направления (жидкости, газы, аморфные тела и поликристаллы).</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="question">15. Свойства твёрдых тел</div>
+                <div class="answer">Сохраняют форму и объём, обладают прочностью, упругостью и малой сжимаемостью. Кристаллические имеют точную температуру плавления, аморфные — нет.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">16. Свойства жидкостей</div>
+                <div class="answer">Сохраняют объём, но не сохраняют форму (принимают форму сосуда). Обладают текучестью, малой сжимаемостью, вязкостью и поверхностным натяжением.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">17. Виды деформации</div>
+                <div class="answer">Растяжение, сжатие, сдвиг, изгиб, кручение.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">18. Что называется поверхностным натяжением?</div>
+                <div class="answer">Явление, при котором свободная поверхность жидкости ведёт себя как упругая плёнка, стремясь сократить свою площадь.</div>
+            </div>
+
+            <div class="item">
+                <div class="question">19. Что называется механическим напряжением?</div>
+                <div class="answer">
+                    <div class="list-row">Физическая величина, равная отношению модуля силы упругости к площади поперечного сечения тела: <span class="math">σ = <span class="frac"><span class="num">F</span><span class="den">S</span></span></span></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="question">20. Что называется абсолютным нулём?</div>
+                <div class="answer">Минимально возможная (недостижимая) температура <span class="math">T = 0 К = −273,15 °C</span>, при которой прекращается поступательное тепловое движение молекул.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
