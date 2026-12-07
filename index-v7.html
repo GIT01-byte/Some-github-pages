@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Шпаргалка: Молекулярная физика и термодинамика</title>
+    <style>
+        :root {
+            --text-color: #0b2545;
+            --border-color: #b8c7d9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e9eef2;
+            color: var(--text-color);
+            font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Times, serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Вертикальный лист А4 */
+        .sheet {
+            background-color: #ffffff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm 14mm;
+            box-shadow: 0 4px 16px rgba(11, 37, 69, 0.12);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 12mm;
+            align-items: start;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .section-divider {
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: center;
+            border-top: 2px solid var(--text-color);
+            border-bottom: 2px solid var(--text-color);
+            padding: 4px 0;
+            margin: 4px 0;
+        }
+
+        .item {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 7px;
+            page-break-inside: avoid;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item-title {
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .formula-row {
+            font-size: 15.5px;
+            line-height: 1.5;
+            margin: 3px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .note {
+            font-size: 12.5px;
+            line-height: 1.35;
+            margin: 2px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        /* Дробь с горизонтальной чертой на чистом CSS */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            font-size: 0.9em;
+            line-height: 1.15;
+        }
+
+        .frac>.num {
+            border-bottom: 1.3px solid var(--text-color);
+            padding: 0 3px 2px 3px;
+            text-align: center;
+            display: inline-flex;
+            align-items: baseline;
+        }
+
+        .frac>.den {
+            padding: 2px 3px 0 3px;
+            text-align: center;
+            display: inline-flex;
+            align-items: baseline;
+        }
+
+        /* Квадратный корень с верхней чертой */
+        .sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+        }
+
+        .sqrt-sign {
+            font-size: 1.15em;
+            line-height: 1;
+            margin-right: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sqrt-sign.high {
+            transform: scaleY(1.68);
+        }
+
+        .sqrt-body {
+            border-top: 1.3px solid var(--text-color);
+            padding: 1px 2px 0 2px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* === РАЗДЕЛЕНИЕ ИНДЕКСОВ НА 2 ВИДА === */
+
+        /* 1. Индексы в обычной формуле (вне дроби) */
+        .idx-sub {
+            display: inline-block;
+            font-size: 0.68em;
+            line-height: 1;
+            position: relative;
+            top: 0.28em;
+            margin-left: 0.5px;
+            margin-right: 1px;
+        }
+
+        .idx-sup {
+            display: inline-block;
+            font-size: 0.68em;
+            line-height: 1;
+            position: relative;
+            top: -0.38em;
+            margin-left: 0.5px;
+            margin-right: 1px;
+        }
+
+        /* 2. Индексы внутри дроби (в числителе и под дробной чертой в знаменателе) */
+        .frac .idx-sub {
+            font-size: 0.66em;
+            top: 0.22em;
+            margin-bottom: -2px;
+        }
+
+        .frac .idx-sup {
+            font-size: 0.66em;
+            top: -0.32em;
+        }
+
+        .frac>.den .idx-sub {
+            top: 0.2em;
+            margin-bottom: -3px;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .sheet {
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+                padding: 8mm 10mm;
+            }
+        }
+
+        .den1 {
+            border-top: 1.3px solid var(--text-color);
+        }
+
+
+        /* Компактные отступы без изменения оформления */
+        @page {
+            size: A4;
+            margin: 5mm;
+        }
+
+        body {
+            padding: 4px 8px !important;
+            margin: 0 auto !important;
+            line-height: 1.15 !important;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 4px !important;
+            margin-bottom: 4px !important;
+            padding-top: 2px !important;
+            padding-bottom: 2px !important;
+        }
+
+        section,
+        article,
+        div,
+        p,
+        ul,
+        li {
+            margin-top: 0 !important;
+        }
+
+        /* Сжимаем расстояния между карточками и внутри них */
+        [class*="grid"],
+        [class*="container"],
+        [class*="row"],
+        [class*="list"] {
+            gap: 4px 6px !important;
+            row-gap: 4px !important;
+            margin-bottom: 4px !important;
+        }
+
+        [class*="card"],
+        [class*="item"],
+        [class*="block"],
+        [class*="box"] {
+            padding: 3px 6px !important;
+            margin-bottom: 3px !important;
+        }
+
+        [class*="formula"],
+        [class*="eq"],
+        p {
+            margin-bottom: 2px !important;
+            line-height: 1.15 !important;
+        }
+
+        @media print {
+            body {
+                zoom: 0.92;
+                /* При необходимости подкрутите от 0.85 до 0.95, если пара строк вылезает на 2-й лист */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sheet">
+        <!-- ЛЕВАЯ КОЛОНКА (1–12) -->
+        <div class="column">
+            <div class="item">
+                <div class="item-title">1. Молярная масса вещества</div>
+                <div class="formula-row">μ = M<span class="idx-sub">r</span> · 10<span class="idx-sup">−3</span></div>
+                <div class="formula-row">μ = m<span class="idx-sub">о</span> · N<span class="idx-sub">a</span></div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">2. Количество вещества</div>
+                <div class="formula-row">
+                    ν =
+                    <span class="frac"><span class="num">m</span><span class="den">μ</span></span>
+                    =
+                    <span class="frac"><span class="num">N</span><span class="den">N<span
+                                class="idx-sub">a</span></span></span>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">3. Масса вещества</div>
+                <div class="formula-row">m = m<span class="idx-sub">о</span> · N</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">4. Давление идеального газа</div>
+                <div class="formula-row">P = <span class="frac"><span class="num">1</span><span
+                            class="den">3</span></span> · m<span class="idx-sub">o</span> · n · ⟨𝜐<span
+                        class="idx-sup">2</span>⟩</div>
+                <div class="formula-row">P = <span class="frac"><span class="num">1</span><span
+                            class="den">3</span></span> · ρ · ⟨𝜐<span class="idx-sup">2</span>⟩</div>
+                <div class="formula-row">P = <span class="frac"><span class="num">2</span><span
+                            class="den">3</span></span> · n · E</div>
+                <div class="formula-row">P = n · k · T</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">5. Энергия теплового движения молекул</div>
+                <div class="formula-row">E = <span class="frac"><span class="num">3</span><span
+                            class="den">2</span></span> · k · T</div>
+                <div class="formula-row">E = <span class="frac"><span class="num">m · υ<span
+                                class="idx-sup">2</span></span><span class="den">2</span></span></div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">6. Плотность газа</div>
+                <div class="formula-row">ρ = m<span class="idx-sub">о</span> · n</div>
+                <div class="formula-row">ρ = <span class="frac"><span class="num">m</span><span
+                            class="den">V</span></span></div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">7. Концентрация газа</div>
+                <div class="formula-row">n = <span class="frac"><span class="num">N</span><span
+                            class="den">V</span></span></div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">8. Уравнение Менделеева — Клапейрона</div>
+                <div class="formula-row">pV = <span class="frac"><span class="num">m</span><span
+                            class="den">μ</span></span> · RT</div>
+                <div class="formula-row">pV = νRT</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">9. Объединённый газовый закон</div>
+                <div class="formula-row">
+                    <span class="frac"><span class="num">p<span class="idx-sub">1</span>V<span
+                                class="idx-sub">1</span></span><span class="den">T<span
+                                class="idx-sub">1</span></span></span>
+                    =
+                    <span class="frac"><span class="num">p<span class="idx-sub">2</span>V<span
+                                class="idx-sub">2</span></span><span class="den">T<span
+                                class="idx-sub">2</span></span></span>
+                </div>
+                <div class="note">при <span class="frac"><span class="num">m</span><span class="den">μ</span></span> · R
+                    = const</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">10. Скорость движения молекул</div>
+                <div class="formula-row">
+                    𝜐 =
+                    <span class="sqrt"><span class="sqrt-sign high">√</span><span class="sqrt-body"><span
+                                class="frac"><span class="num">3kT</span><span class="den">m<span
+                                        class="idx-sub">о</span></span></span></span></span>
+                    =
+                    <span class="sqrt"><span class="sqrt-sign high">√</span><span class="sqrt-body"><span
+                                class="frac"><span class="num">3RT</span><span class="den">μ</span></span></span></span>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">11. Длина свободного пробега молекул</div>
+                <div class="formula-row">
+                    λ =
+                    <span class="frac">
+                        <span>1</span>
+                        <span class="den den1"><span class="sqrt"><span class="sqrt-sign">√</span><span
+                                    class="sqrt-body"
+                                >2</span></span> · π · d<span class="idx-sub">эфф</span><span class="idx-sup">2</span> ·
+                            n</span>
+                    </span>
+                </div>
+                <div class="note">d<span class="idx-sub">эфф</span> — табличное значение для каждого газа (минимальное
+                    расстояние, на которое сближаются центры молекул при столкновении)</div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА (13–18 + НОРМАЛЬНЫЕ УСЛОВИЯ) -->
+        <div class="column">
+            <div class="item">
+                <div class="item-title">12. Константы</div>
+                <div class="formula-row">k = 1,38 · 10<span class="idx-sup">−23</span> <span class="frac"><span
+                            class="num"
+                        >Дж</span><span class="den">К</span></span></div>
+                <div class="formula-row">R = 8,31 <span class="frac"><span class="num">Дж</span><span
+                            class="den">моль·К</span></span></div>
+                <div class="formula-row">N<span class="idx-sub">a</span> = 6,02 · 10<span class="idx-sup">23</span>
+                    моль<span class="idx-sup">−1</span></div>
+                <div class="formula-row">T = t + 273</div>
+            </div>
+
+            <div class="section-divider">Термодинамика</div>
+
+            <div class="item">
+                <div class="item-title">13. Изменение внутренней энергии</div>
+                <div class="formula-row">ΔU = <span class="frac"><span class="num">i</span><span
+                            class="den">2</span></span> · <span class="frac"><span class="num">m</span><span
+                            class="den">μ</span></span> · R · ΔT</div>
+                <div class="note">i = 2 — одноат., i = 3 — двухатом.</div>
+                <div class="formula-row">T = <span class="frac"><span class="num">3</span><span
+                            class="den">2</span></span> · объём</div>
+                <div class="formula-row">ΔA = pΔV = −A′</div>
+                <div class="formula-row">ΔE = mc<span class="idx-sup">2</span></div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">14. Количество теплоты</div>
+                <div class="formula-row">Q = cmΔT</div>
+                <div class="formula-row">δQ = λm</div>
+                <div class="formula-row">Q = rm</div>
+                <div class="formula-row">Q = qm</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">15. Первое начало термодинамики</div>
+                <div class="formula-row">ΔU = A + Q</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">16. Коэффициент полезного действия, КПД</div>
+                <div class="formula-row">η = <span class="frac"><span class="num">T<span class="idx-sub">1</span> −
+                            T<span class="idx-sub">2</span></span><span class="den">T<span
+                                class="idx-sub">1</span></span></span> · 100%</div>
+                <div class="formula-row">η = <span class="frac"><span class="num">q<span class="idx-sub">1</span> −
+                            q<span class="idx-sub">2</span></span><span class="den">q<span
+                                class="idx-sub">1</span></span></span> · 100%</div>
+                <div class="formula-row">η = <span class="frac"><span class="num">ΔT</span><span class="den">T<span
+                                class="idx-sub"
+                            >3</span></span></span> · 100%</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">17. Температура нагревателя</div>
+                <div class="formula-row">T<span class="idx-sub">1</span> = <span class="frac"><span class="num">T<span
+                                class="idx-sub"
+                            >2</span></span><span class="den">1 − η</span></span></div>
+            </div>
+
+            <div class="item">
+                <div class="item-title">18. Температура холодильника</div>
+                <div class="formula-row">T<span class="idx-sub">2</span> = T<span class="idx-sub">1</span>(1 − η)</div>
+            </div>
+
+            <div class="section-divider">Нормальные условия</div>
+
+            <div class="item">
+                <div class="formula-row">p<span class="idx-sub">н</span> = 10<span class="idx-sup">5</span> Па — 760 мм
+                    рт. ст.</div>
+                <div class="formula-row">T<span class="idx-sub">н</span> = 273 К — 0 °C</div>
+
+                <div
+                    class="note"
+                    style="margin-top: 6px;"
+                >Чтобы перевести мм рт. ст. в Па, нужно составить пропорцию:</div>
+                <div class="formula-row">10<span class="idx-sup">5</span> Па — 760 мм рт. ст.</div>
+                <div class="formula-row">x — 720 мм рт. ст.</div>
+                <div class="formula-row">
+                    x =
+                    <span class="frac"><span class="num">10<span class="idx-sup">5</span> · 720</span><span
+                            class="den">760</span></span>
+                    =
+                    <span class="frac"><span class="num">10<span class="idx-sup">5</span> · 18</span><span
+                            class="den">19</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
